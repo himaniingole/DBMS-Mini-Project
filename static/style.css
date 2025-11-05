@@ -1,0 +1,5 @@
+body { background:#f4f7fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.navbar-brand { font-weight:600; }
+.table thead th { background:#2c3e50; color:#fff; }
+.btn-primary { background:#0d6efd; border:none; }
+.card { border-radius:8px; }

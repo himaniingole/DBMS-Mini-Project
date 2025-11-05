@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Electronics Shop Dashboard</h1>
+<div class="row">
+  <div class="col-md-8">
+    <div class="list-group">
+      {% for t in tables %}
+        <a href="{{ url_for('show_table', table_name=t) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+          {{ t }}
+          <span class="badge bg-primary rounded-pill">{{ stats[t] if stats is defined and t in stats else '?' }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

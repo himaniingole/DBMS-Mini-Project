@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Add new row to {{ table }}</h2>
+<form method="post" action="{{ url_for('add_row', table_name=table) }}" class="row g-2">
+  {% for c in cols %}
+    <div class="col-md-4">
+      <label class="form-label small">{{ c.name }} {% if c.pk==1 %}(PK){% endif %}</label>
+      <input class="form-control" name="{{ c.name }}" placeholder="{{ c.type }}" {% if c.notnull==1 and c.dflt is none %} required {% endif %}>
+    </div>
+  {% endfor %}
+  <div class="col-12">
+    <button class="btn btn-primary mt-2" type="submit">Add Row</button>
+    <a class="btn btn-secondary mt-2" href="{{ url_for('show_table', table_name=table) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
